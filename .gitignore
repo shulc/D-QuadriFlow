@@ -1,0 +1,14 @@
+build/
+.dub/
+*.o
+*.a
+*.so
+*.dylib
+docs/
+docs.json
+__dummy.html
+d-quadriflow
+d-quadriflow-library
+*-test-library
+*-test-unittest
+/retopo

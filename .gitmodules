@@ -1,0 +1,6 @@
+[submodule "extern/QuadriFlow"]
+	path = extern/QuadriFlow
+	url = https://github.com/hjwdzh/QuadriFlow
+[submodule "extern/eigen"]
+	path = extern/eigen
+	url = https://gitlab.com/libeigen/eigen.git

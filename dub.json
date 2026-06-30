@@ -1,0 +1,31 @@
+{
+    "name": "d-quadriflow",
+    "description": "D bindings for hjwdzh/QuadriFlow quad retopology — static C shim with bundled Eigen and LEMON, Boost.Graph headers auto-downloaded if absent.",
+    "license": "MIT",
+    "authors": ["Alexander Shagarov"],
+
+    "sourcePaths": ["source"],
+    "importPaths": ["source"],
+
+    "preBuildCommands-posix": [
+        "cd \"$PACKAGE_DIR\" && git submodule update --init --recursive --quiet",
+        "\"$PACKAGE_DIR/tools/cmake_configure.sh\" \"$PACKAGE_DIR\"",
+        "cmake --build \"$PACKAGE_DIR/build\" -j --target quadriflow_shim"
+    ],
+
+    "lflags-posix": ["-L$PACKAGE_DIR/build"],
+    "libs-posix": ["quadriflow_shim", "stdc++", "m", "pthread"],
+
+    "configurations": [
+        {
+            "name": "library",
+            "targetType": "staticLibrary"
+        },
+        {
+            "name": "retopo",
+            "targetType": "executable",
+            "targetName": "retopo",
+            "mainSourceFile": "examples/retopo.d"
+        }
+    ]
+}
