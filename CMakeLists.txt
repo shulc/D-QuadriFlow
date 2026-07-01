@@ -66,6 +66,12 @@ endif()
 # (we never install LEMON itself; only our shim lib is installed).
 function(install)
 endfunction()
+
+# LEMON 1.3.1 declares cmake_minimum_required(VERSION 3.1), which CMake ≥ 3.29
+# refuses outright. Setting this cache variable before add_subdirectory() tells
+# CMake to treat any VERSION < 3.5 as 3.5 so configure still succeeds.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
+
 add_subdirectory(${LEMON_SRC} ${LEMON_BIN} EXCLUDE_FROM_ALL)
 
 # LEMON is old code; suppress MSVC noise and add needed defines.
