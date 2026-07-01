@@ -13,8 +13,18 @@
         "cmake --build \"$PACKAGE_DIR/build\" -j --target quadriflow_shim"
     ],
 
+    "preBuildCommands-windows": [
+        "git -C \"$PACKAGE_DIR\" submodule update --init --recursive",
+        "cmake -S \"$PACKAGE_DIR\" -B \"$PACKAGE_DIR/build\"",
+        "cmake --build \"$PACKAGE_DIR/build\" --config Release --target quadriflow_shim"
+    ],
+
     "lflags-posix": ["-L$PACKAGE_DIR/build"],
-    "libs-posix": ["quadriflow_shim", "stdc++", "m", "pthread"],
+    "lflags-windows": ["$PACKAGE_DIR/build/Release/quadriflow_shim.lib"],
+
+    "libs-linux": ["quadriflow_shim", "stdc++", "m", "pthread"],
+    "libs-osx": ["quadriflow_shim", "c++", "m", "pthread"],
+    "dflags-windows": ["-mscrtlib=msvcrt"],
 
     "configurations": [
         {

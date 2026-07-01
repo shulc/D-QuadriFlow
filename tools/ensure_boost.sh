@@ -31,6 +31,14 @@ if [ -f "$VENDOR_DIR/usr/include/boost/graph/adjacency_list.hpp" ]; then
     exit 0
 fi
 
+# ---- Check macOS Homebrew paths ----
+for homebrew_prefix in /opt/homebrew /usr/local; do
+    if [ -f "$homebrew_prefix/include/boost/graph/adjacency_list.hpp" ]; then
+        echo "BOOST_INCLUDE_DIR=$homebrew_prefix/include"
+        exit 0
+    fi
+done
+
 # ---- Try Fedora/RHEL rpm download (no sudo needed) ----
 if command -v dnf &>/dev/null && command -v rpm2cpio &>/dev/null; then
     echo "Downloading boost-devel headers (no install — dnf download + rpm2cpio)..." >&2
