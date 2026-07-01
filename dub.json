@@ -20,7 +20,10 @@
     ],
 
     "lflags-posix": ["-L$PACKAGE_DIR/build"],
-    "lflags-windows": ["$PACKAGE_DIR/build/Release/quadriflow_shim.lib"],
+    "lflags-windows": [
+        "$PACKAGE_DIR/build/Release/quadriflow_shim.lib",
+        "$PACKAGE_DIR/build/lemon_build/lemon/Release/lemon.lib"
+    ],
 
     "libs-linux": ["quadriflow_shim", "stdc++", "m", "pthread"],
     "libs-osx": ["quadriflow_shim", "c++", "m", "pthread"],
